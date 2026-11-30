@@ -4,3 +4,6 @@ dist/
 appPackage/
 listing/
 partner-center.json
+
+# Left by npm-based tools; this repository has no npm package
+/package-lock.json
