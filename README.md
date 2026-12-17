@@ -10,7 +10,7 @@ Plugins that connect AI assistants to [Adversarial Risk Management](https://adve
 
 The manifests use different schemas, so each is a separate file. Keep their `version` the same; `scripts/build.sh` fails when they differ. Ship only PNG images: the Claude plugin directory rejects SVG files. `assets/antigravity-logo.png` sets the mark on a white disc with 10% transparent padding, so it stays legible in light and dark themes.
 
-Access requires a verified Adversarial organization. Each user signs in with their own Adversarial account, and every action runs with their permissions. The ticket tools need the `integrations:read` scope, which the `mcp` scope includes from platform release 2026.11.17. Connections made before that release must reconnect to use them.
+Access requires an account in an Adversarial organization. Each user signs in with their own Adversarial account, and every action runs with their permissions. The ticket tools need the `integrations:read` scope, which the `mcp` scope includes from platform release 2026.11.17. Connections made before that release must reconnect to use them.
 
 ## Install
 

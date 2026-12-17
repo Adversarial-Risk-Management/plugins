@@ -4,7 +4,7 @@ Connects your agent to [Adversarial Risk Management](https://adversarial.com) th
 
 ## Requirements
 
-An active account in a verified Adversarial organization. Each user signs in with their own Adversarial account in the browser the first time the server connects, and every action runs with that user's permissions. [Sign up](https://app.adversarial.com) or [contact us](https://adversarial.com/contact).
+An active account in an Adversarial organization. Each user signs in with their own Adversarial account in the browser the first time the server connects, and every action runs with that user's permissions. [Sign up](https://app.adversarial.com) or [contact us](https://adversarial.com/contact).
 
 ## Skills
 
