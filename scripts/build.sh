@@ -30,6 +30,13 @@ for skill in "$src"/skills/*/; do
   fi
 done
 
+# Cowork signs users in through the OAuth client registered in the Teams Developer Portal.
+oauth_reference_id=$(jq -r '.extensions["com.microsoft"].oauthReferenceId // ""' "$manifest")
+if [[ -z "$oauth_reference_id" || "$oauth_reference_id" == REPLACE_WITH_* ]]; then
+  echo "plugin.json: set extensions[\"com.microsoft\"].oauthReferenceId to the Teams Developer Portal OAuth client registration ID" >&2
+  exit 1
+fi
+
 rm -rf "$dist"
 mkdir -p "$dist"
 stage=$(mktemp -d)
@@ -53,8 +60,8 @@ mkdir -p "$m365"
 cp -R "$src/skills" "$m365/"
 cp "$src/assets/color.png" "$src/assets/outline.png" "$m365/"
 # Descriptions are shared with the ChatGPT listing; com.microsoft holds only what Microsoft alone needs:
-# its publisher name and a long description with the account requirement and onboarding links.
-# The connector has no authorization block: Cowork registers its own OAuth client through our DCR endpoint.
+# its publisher name, a long description with the account requirement and onboarding links,
+# and the OAuth client registration ID for the connector's OAuthPluginVault authorization.
 jq --slurpfile mcp "$src/mcp.json" '
   .extensions["com.openai"].interface as $ui
   | .extensions["com.microsoft"] as $ms
@@ -78,7 +85,10 @@ jq --slurpfile mcp "$src/mcp.json" '
         id: .key,
         displayName: $ui.displayName,
         description: $ui.shortDescription,
-        toolSource: {remoteMcpServer: {mcpServerUrl: .value.url}}
+        toolSource: {remoteMcpServer: {
+          mcpServerUrl: .value.url,
+          authorization: {type: "OAuthPluginVault", referenceId: $ms.oauthReferenceId}
+        }}
       }]
     }' --argjson skills "$(cd "$src/skills" && printf '%s\n' */ | sed 's:/$::' | jq -R . | jq -s .)" \
   "$manifest" > "$m365/manifest.json"
